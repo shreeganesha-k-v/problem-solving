@@ -899,3 +899,61 @@ public class Solution {
     }
 }
 ================================================================================================================================================================================================================
+You have recently read the biography of Warren Buffet and are very excited to start your investing journey. So, you have decided to buy shares of a certain company. Now, you have an initial capital of Rs ‘K’. You know the prices of the particular stock for the next ‘N’ days. On an ith day, you can buy up to i shares. To maximize the profit you want to buy a maximum number of shares, so find the maximum number of shares you can buy if you buy optimally.
+Example:-Let, K = 45 N =3 PRICES = [10, 7, 19]  Answer:- 4
+The answer should be 4 because you can purchase 1 stock on day 1,2 stocks on day 2 and 1 stock on day 3. Hence, total amount spent is 10*1 + 7*2 + 19*1 = 43 and number of stocks purchased is 4.
+
+public class BuyStocks {
+
+    public static int maximumShares(int k, int[] prices) {
+
+        int n = prices.length;
+
+        // Store price and maximum shares for each day
+        int[][] stocks = new int[n][2];
+
+        for (int i = 0; i < n; i++) {
+            stocks[i][0] = prices[i];
+            stocks[i][1] = i + 1;
+        }
+
+        // Sort based on stock price (ascending)
+        Arrays.sort(stocks, Comparator.comparingInt(a -> a[0]));
+
+        int totalShares = 0;
+        long remainingMoney = k;
+
+        // Buy shares from cheapest day first
+        for (int i = 0; i < n; i++) {
+
+            int price = stocks[i][0];
+            int maxShares = stocks[i][1];
+
+            // Number of shares affordable
+            long affordable = remainingMoney / price;
+
+            // Buy minimum of allowed and affordable shares
+            long buy = Math.min(maxShares, affordable);
+
+            totalShares += buy;
+
+            remainingMoney -= buy * price;
+
+            // No money left to buy more shares
+            if (remainingMoney < price) {
+                break;
+            }
+        }
+
+        return totalShares;
+    }
+
+    public static void main(String[] args) {
+
+        int k = 45;
+        int[] prices = {10, 7, 19};
+
+        System.out.println(maximumShares(k, prices));
+    }
+}
+================================================================================================================================================================================================================
