@@ -1,6 +1,9 @@
 package streams;
 
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 public class SecondHighestSalary {
@@ -41,6 +44,31 @@ public class SecondHighestSalary {
                         System.out.println("Department: " + dept + ", No second highest salary found.");
                     }
                 });
+
+        // To handle duplicates
+        Map<String , Optional<Integer>> map = employees.stream()
+                .collect(Collectors.groupingBy(Employee::dept,
+                        Collectors.mapping(
+                                Employee::salary,
+                                Collectors.collectingAndThen(
+                                        Collectors.toSet(),
+                                        set -> set.stream().sorted(Comparator.reverseOrder()).skip(1).findFirst()
+                                )
+                        )
+                        ));
+
+        map.forEach((dept, salary) ->
+                salary.ifPresentOrElse(
+                        value -> System.out.println(
+                                "Department: " + dept +
+                                        ", Second Highest Salary: " + value
+                        ),
+                        () -> System.out.println(
+                                "Department: " + dept +
+                                        ", No second highest salary found."
+                        )
+                )
+        );
 
     }
     record Employee( int id, String name,String dept, int salary){}
