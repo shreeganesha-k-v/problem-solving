@@ -305,3 +305,102 @@ public class Solution {
     }
 }
 ========================================================================================================================================================================================================
+You have been given a queue and an integer ‘K’. You need to reverse the order of the first ‘K’ elements of the queue.
+For example :If Q = [ 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 ] and ‘K’ = 4  then the output will be Q = [ 40, 30, 20, 10, 50, 60, 70, 80, 90, 100] 
+Sample Input 1: q=10 20 30 40 50 60 70 80 90 100 k=4			Sample Output 1:	40 30 20 10 50 60 70 80 90 100
+Sample Input 2: q=10 20 30 40 50 60 70 80 90 100 k=3 			Sample Output 2:	30 20 10 40 50 60 70 80 90 100 
+
+public class Solution {
+
+    public static Queue<Integer> reverseElements(
+            Queue<Integer> q, int k) {
+
+        Stack<Integer> stack = new Stack<>();
+
+        // Step 1: Push first K elements into stack
+        for (int i = 0; i < k; i++) {
+            stack.push(q.poll());
+        }
+
+        // Step 2: Pop elements and add back to queue
+        while (!stack.isEmpty()) {
+            q.offer(stack.pop());
+        }
+
+        // Step 3: Move remaining N-K elements to the back
+        int remaining = q.size() - k;
+
+        for (int i = 0; i < remaining; i++) {
+            q.offer(q.poll());
+        }
+
+        return q;
+    }
+}
+========================================================================================================================================================================================================
+You are given a sorted doubly linked list of distinct nodes that means no two nodes present in the list have the same data. You are also given an integer 'X'.Your task is to count the number of triplets in the list that sum up to a given value 'X'.A doubly linked List (DLL) contains an extra pointer, called the previous pointer, together with the next pointer and data, which are there in the singly linked list such that both forward and backward navigation is possible.For example, DLL is 1<->2<->3<->4 NULL and the given integer 'X' is 9, then the number of triplets having the sum 9 is only one, and that is (2,3,4).
+Note:1. If no such triplets exist, return zero.2. At least three elements will always be present in the linked list.
+Sample Input 1 : dl=1 2 3 8 9 -1	x=13		dl=1 2 3 4 5 6 7 8 9 -1	x=15		dl=7 33 88 91 -1	x=40
+Sample Output 1 :	2								8									0
+Explanation of the Sample Input 1:For the first test case:The linked List is 1<-->2<-->3<-->8<-->9 NULLWe can clearly see that 2 triplets exist for this case, i.e., (2,3,8) and (1,3,9)
+For the second test case:The linked List is :1<-->2<-->3<-->4?>5<-->6<-->7<-->8<-->9 NULLFor this case we can see that there are total of eight triplets i.e. (2,4,9),(4,5,6),(2,6,7),(3,4,8),(1,5,9),(1,6,8),(2,5,8)and (3,5,7)
+For the third test case:For this test case, we can see that there is no such triplet that gives us the 40, so the answer will be zero here.
+
+public class Solution {
+
+    public static int countTriplets(DLLNode head, int x) {
+
+        if (head == null || head.next == null) {
+            return 0;
+        }
+
+        // Step 1: Find the last node
+        DLLNode tail = head;
+
+        while (tail.next != null) {
+            tail = tail.next;
+        }
+
+        int count = 0;
+
+        // Step 2: Fix the first element
+        DLLNode current = head;
+
+        while (current != null) {
+
+            DLLNode left = current.next;
+            DLLNode right = tail;
+
+            // Step 3: Two pointer approach
+            while (left != null && right != null
+                    && left != right
+                    && left != right.next) {
+
+                long sum = (long) current.data
+                         + left.data
+                         + right.data;
+
+                if (sum == x) {
+
+                    count++;
+
+                    left = left.next;
+                    right = right.prev;
+
+                } else if (sum < x) {
+
+                    left = left.next;
+
+                } else {
+
+                    right = right.prev;
+                }
+            }
+
+            current = current.next;
+        }
+
+        return count;
+    }
+}
+========================================================================================================================================================================================================
