@@ -1121,3 +1121,111 @@ class Solution {
     }
 }
 ================================================================================================================================================================================================================
+You’re given a board of length 'L' and width 'W'. Your task is to break this board into 'L' * 'W' smaller squares, such that the total cost involved in breaking is the minimum possible.
+Sample Input 1: rowcost=	1 2		colcost=2 1					Sample Output 1:	11
+Explanation of Sample Input 1:Start by cutting the vertical column with cost = 2, hence cost becomes 2. Then make two cuts at the horizontal row with the cost = 2, Cost = 2*2 + 2 =6. Then vertically cut two columns with cost = 2, Cost = 6 + 1*2 = 8. Finally make three horizontal cuts with cost = 1. Final cost becomes 8 + 1*3 = 11.
+Sample Input 2: rowCost=2	colCost=1
+Sample Output 2:4
+Explanation of Sample Input 2:In this case, we’ll be doing a total of 2 cuts. In the first cut, we’ll be cutting the first segment and our cost will now be 1*2 = 2 and in the second and the final cut, we’ll be cutting 2 segments each of cost one. Hence our final cost be 2 + 2*1 = 4.
+
+public class Solution {
+
+    public static long minimumCost(int L, int W,
+                                   int[] costL, int[] costW) {
+
+        // Sort both arrays in ascending order
+        Arrays.sort(costL);
+        Arrays.sort(costW);
+
+        int i = costL.length - 1;
+        int j = costW.length - 1;
+
+        long horizontalPieces = 1;
+        long verticalPieces = 1;
+
+        long totalCost = 0;
+
+        while (i >= 0 && j >= 0) {
+
+            if (costL[i] > costW[j]) {
+
+                // Horizontal cut
+                totalCost += (long) costL[i] * verticalPieces;
+
+                horizontalPieces++;
+                i--;
+
+            } else {
+
+                // Vertical cut
+                totalCost += (long) costW[j] * horizontalPieces;
+
+                verticalPieces++;
+                j--;
+            }
+        }
+
+        // Remaining horizontal cuts
+        while (i >= 0) {
+            totalCost += (long) costL[i] * verticalPieces;
+            horizontalPieces++;
+            i--;
+        }
+
+        // Remaining vertical cuts
+        while (j >= 0) {
+            totalCost += (long) costW[j] * horizontalPieces;
+            verticalPieces++;
+            j--;
+        }
+
+        return totalCost;
+    }
+}
+================================================================================================================================================================================================================
+Sagar gave him two strings, ‘STR1’ and ‘STR2’, and asked to make both the strings equal by using only the below-given operations.
+1) He can swap any two characters of a string.For example, “coding” -> “cgdino” i.e., swap ‘o’ with ‘g’.
+2) He can change every occurrence of two existing characters into each other.For example, “aababcc” -> “ccbcbaa” i.e., change all occurrences of ‘a’ into ‘c’ and ‘c’ into ‘a’.
+‘STR1’ and‘STR2’ will only be composed of lowercase English alphabets.Where ‘T’ is the number of test cases and |’STR1’| and |‘STR2’| are the lengths of strings ‘STR1’ and ‘STR2’.
+Sample Input 1 : 	abcd dcba 				aaabbcc aabcccb  
+Sample Output 1 :	true					true
+Explanation of sample input 1 :In the first test case,First, swap characters ‘a’ and ‘d’ of string ‘STR1’ after this ‘STR1’ is “dbca”.Then swap characters ‘b’ and ‘c’ of string ‘STR1’ after this ‘STR1’ is “dcba”.Now both the strings are equal.In the second test case,First, change every occurrence of ‘a’ and ‘c’ of string ‘STR1’ into each other. After this ‘STR1’ is “cccbbaa”.Then swap characters present at index (0, 5) then (1, 6) then (2,3) After that ‘STR1’ is “aabcbcc”. Now swap characters present at index (4, 6) after this ‘STR1’ is “aabcccb”.Now both the strings are equal.
+Sample Input 2 : ba baa			aabbbc aabbss
+Sample Output 2 :false			false
+Explanation for sample input 2 :In the first test case, the number of characters in both the strings is different hence we can not make these strings equal.In the second test case, the character ‘c’ is present in ‘STR1’ but not present in ‘STR2’ hence we can not make these strings equal.
+
+public class Solution {
+
+    public static boolean canBeEqual(String str1, String str2) {
+
+        // Step 1: Length must be equal
+        if (str1.length() != str2.length()) {
+            return false;
+        }
+
+        int[] freq1 = new int[26];
+        int[] freq2 = new int[26];
+
+        // Step 2: Count character frequencies
+        for (int i = 0; i < str1.length(); i++) {
+            freq1[str1.charAt(i) - 'a']++;
+            freq2[str2.charAt(i) - 'a']++;
+        }
+
+        // Step 3: Check whether both have same characters
+        for (int i = 0; i < 26; i++) {
+            if ((freq1[i] == 0 && freq2[i] != 0) ||
+                (freq1[i] != 0 && freq2[i] == 0)) {
+                return false;
+            }
+        }
+
+        // Step 4: Sort frequency arrays
+        Arrays.sort(freq1);
+        Arrays.sort(freq2);
+
+        // Step 5: Compare frequencies
+        return Arrays.equals(freq1, freq2);
+    }
+}
+================================================================================================================================================================================================================
