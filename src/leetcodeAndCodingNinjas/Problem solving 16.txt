@@ -1229,3 +1229,83 @@ public class Solution {
     }
 }
 ================================================================================================================================================================================================================
+You're given an array ARR[] of size N, where every element belongs to the range 0 to N-1. Your task is to rearrange the given array so that ARR[i] becomes ARR[ARR[i]] and make sure that this task is done with O(1) extra space.
+Sample Input 1 :	0 1 2 3					Sample Output 1:	0 1 2 3    
+Explanation of Sample Input 1 :We can see that ARR[ARR[0]] i.e ARR[0] is 0, hence ARR[0] in the output array will be 0. Also, ARR[ARR[1]] i.e ARR[1]  is1, hence ARR[1] in the output array will be 1. Similarly,  ARR[ARR[2]] i.e ARR[2] is 2, hence ARR[2] in the output array will be 2. Finally, ARR[ARR[3]] i.e ARR[3] is 3, hence ARR[3] in the output array will be 3.
+Sample Input 2 :3 2 0 1				Sample Output 2 :	1 0 3 2
+Explanation of Sample Input 2 :We can see that ARR[ARR[0]] i.e ARR[3] is 1, hence ARR[0] in the output array will be 1. Also, ARR[ARR[1]] i.e ARR[2] is 0, hence ARR[1] in the output array will be 0. Similarly,  ARR[ARR[2]] i.e ARR[0] is 3, hence ARR[2] in the output array will be 3. Finally, ARR[ARR[3]] i.e ARR[1] is 2, hence ARR[3] in the output array will be 2.
+
+public class Solution {
+
+    public static void arrange(int[] arr, int n) {
+
+        // Step 1: Encode original and new values
+        for (int i = 0; i < n; i++) {
+
+            int originalValue = arr[i] % n;
+
+            int newValue = arr[originalValue] % n;
+
+            arr[i] = arr[i] + (newValue * n);
+        }
+
+        // Step 2: Extract the new values
+        for (int i = 0; i < n; i++) {
+            arr[i] = arr[i] / n;
+        }
+    }
+}
+================================================================================================================================================================================================================
+--------------------------Bucket sorting technique--------------------------------------
+Ninja recently came to know about sorting and searching in an array and he wants to learn the trick to sorting an array.
+So he has been provided with an array ‘ARR’ of size ‘N’ with values that are uniformly distributed across the range [0, 1] and you have to sort them in an optimal manner. Please set the precision to 2 decimal digits.
+Example:Input: 'N' = 4, 'ARR' = [0.79, 0.66, 0.65, 0.12]           Output: [0.12, 0.65, 0.66, 0.79]
+Sample Input 1 :	0.22 0.12 0.32			0.55 0.23 0.83 0.93
+Sample Output 1 :   0.12 0.22 0.32 			0.23 0.55 0.83 0.93 
+Explanation Of Sample Input 1 :For the first case:The array after sorting in non-decreasing order looks like the output.
+For the second case:The array after sorting in non-decreasing order looks like the output.
+Sample Input 2 :0.50 0.90				0.32
+Sample Output 2 :0.50 0.90				0.32    
+
+public class Solution {
+
+    public static ArrayList<Float> bucketSort(ArrayList<Float> arr, int n) {
+
+        // Step 1: Create N empty buckets
+        ArrayList<Float>[] buckets = new ArrayList[n];
+
+        for (int i = 0; i < n; i++) {
+            buckets[i] = new ArrayList<>();
+        }
+
+        // Step 2: Distribute elements into buckets
+        for (int i = 0; i < n; i++) {
+
+            int index = (int)(arr.get(i) * n);
+
+            // Handle value 1.00
+            if (index == n) {
+                index = n - 1;
+            }
+
+            buckets[index].add(arr.get(i));
+        }
+
+        // Step 3: Sort individual buckets
+        for (int i = 0; i < n; i++) {
+            Collections.sort(buckets[i]);
+        }
+
+        // Step 4: Merge buckets into original array
+        int index = 0;
+
+        for (int i = 0; i < n; i++) {
+            for (float value : buckets[i]) {
+                arr.set(index++, value);
+            }
+        }
+
+        return arr;
+    }
+}
+
