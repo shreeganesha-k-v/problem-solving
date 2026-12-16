@@ -1,0 +1,127 @@
+Given two integers ‘Left’ and ‘Right’. Your task is to find the total count of ‘megaprime’ numbers from the range ‘Left’ to ‘Right’. A ‘megaprime’ number is a prime number and its individual digits are also prime.
+For example, ‘53’ is a ‘megaprime’ number because ‘53’ is a prime number and its individual digits,‘3’ and ‘5’, are also prime. ‘13’ is not a ‘megaprime’ number because out of its individual digits (1, 3), ‘1’ is not prime.
+Sample Input 1 : 2 15					11 24
+Sample Output 1 :	4						1
+Explanation Of Sample Input 1 :Test Case 1:Left’ = ‘2’ and ‘Right’ = ‘15’  All prime numbers from ‘2’ to ‘15’ are 2, 3, 5, 7, 11, 13
+2 is ‘megaprime’ number because its individual digit ‘2’ is prime. 3 is ‘megaprime’ number because its individual digit ‘3’ is prime. 5 is ‘megaprime’ number because its individual digit ‘5’ is prime. 7 is ‘megaprime’ number because its individual digit ‘7’ is prime. 11 is not ‘megaprime’ number because its individual digits ‘1’ and ‘1’ both are not prime. 13 is not ‘megaprime’ number because its individual digits ‘1’ is not prime. Hence because there are four ‘megaprime’ numbers 2, 3, 5, 7 out of 2, 3, 5, 7, 11, 13, we return four.
+Test case 2:‘Left’ = 11 and ‘Right’ = 24  All prime numbers from ‘11’ to ‘24’ are 11, 13, 17, 19, 23. 11 is not a ‘megaprime’ number because its individual digit ‘1’ is not prime. 13 is not ‘megaprime’ number because its individual digit ‘1’ is not prime. 17 is not ‘megaprime’ number because its individual digit ‘1’ is not prime. 19 is not ‘megaprime’ number because its individual digits ‘1’ and ‘9’ both are not prime. 23 is ‘megaprime’ number because its individual digits ‘2’ and ‘3’ both are prime.Since there is only one ‘megaprime’ number, 23 out of 11 13, 17, 19, 23, we return one.
+
+public class Solution {
+
+    // Check whether a number is prime
+    static boolean isPrime(int num) {
+
+        if (num < 2) {
+            return false;
+        }
+
+        for (int i = 2; i * i <= num; i++) {
+            if (num % i == 0) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Check whether every digit is prime
+    static boolean isPrimeDigits(int num) {
+
+        while (num > 0) {
+
+            int digit = num % 10;
+
+            if (digit != 2 && digit != 3 &&
+                digit != 5 && digit != 7) {
+                return false;
+            }
+
+            num = num / 10;
+        }
+
+        return true;
+    }
+
+    public static int countMegaPrimeNumbers(int left, int right) {
+
+        int count = 0;
+
+        for (int i = left; i <= right; i++) {
+
+            if (isPrime(i) && isPrimeDigits(i)) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
+=====================================================================================================================================================================================================================
+You are given an integer array nums.You are allowed to replace at most one element in the array with any other integer value of your choice.Return the length of the longest non-decreasing subarray that can be obtained after performing at most one replacement.An array is said to be non-decreasing if each element is greater than or equal to its previous one (if it exists).
+Example 1:Input: nums = [1,2,3,1,2]					Output: 4
+Explanation:Replacing nums[3] = 1 with 3 gives the array [1, 2, 3, 3, 2].The longest non-decreasing subarray is [1, 2, 3, 3], which has a length of 4.
+Example 2:Input: nums = [2,2,2,2,2]					Output: 5
+Explanation:All elements in nums are equal, so it is already non-decreasing and the entire nums forms a subarray of length 5.
+
+
+class Solution {
+    public int longestSubarray(int[] nums) {
+
+        int n = nums.length;
+
+        int[] left = new int[n];
+        int[] right = new int[n];
+
+        left[0] = 1;
+
+        for (int i = 1; i < n; i++) {
+            if (nums[i] >= nums[i - 1]) {
+                left[i] = left[i - 1] + 1;
+            } else {
+                left[i] = 1;
+            }
+        }
+
+        right[n - 1] = 1;
+
+        for (int i = n - 2; i >= 0; i--) {
+            if (nums[i] <= nums[i + 1]) {
+                right[i] = right[i + 1] + 1;
+            } else {
+                right[i] = 1;
+            }
+        }
+
+        int ans = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            // Without replacement
+            ans = Math.max(ans, left[i]);
+
+            // Replace current element
+            int curr = 1;
+
+            if (i > 0) {
+                curr = Math.max(curr, left[i - 1] + 1);
+            }
+
+            if (i < n - 1) {
+                curr = Math.max(curr, right[i + 1] + 1);
+            }
+
+            // Connect both sides
+            if (i > 0 && i < n - 1 &&
+                nums[i - 1] <= nums[i + 1]) {
+
+                curr = Math.max(curr,
+                    left[i - 1] + 1 + right[i + 1]);
+            }
+
+            ans = Math.max(ans, curr);
+        }
+
+        return ans;
+    }
+}
+=====================================================================================================================================================================================================================
